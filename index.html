@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Something, Just for You</title>
+<meta property="og:title" content="A Little Something, Just for You ♡">
+<meta property="og:description" content="You have an important letter waiting for you.">
+<style>
+:root{--wine:#713B43;--cream:#E9E0D1;--blush:#EFC3C4;--rose:#B97F84;--beige:#F6F0E6;--ink:#4A2B30}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:var(--ink);text-align:center;line-height:1.7;overflow-x:hidden;
+background:radial-gradient(circle at 15% 10%,#f3cfd0 0,transparent 45%),radial-gradient(circle at 90% 85%,#d9a5a9 0,transparent 45%),var(--cream);background-attachment:fixed}
+[hidden]{display:none!important}
+.bg span{position:absolute;bottom:-40px;color:var(--rose);opacity:.35;pointer-events:none;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(35deg)}}
+#opening{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;position:relative;transition:opacity .6s,transform .6s}
+#opening.gone{opacity:0;transform:scale(.96)}
+h1{font-size:clamp(1.2rem,5vw,1.7rem);font-weight:400;font-style:italic;color:var(--wine)}
+.dear{font-size:clamp(2.8rem,13vw,4.8rem);color:var(--wine);font-weight:700;line-height:1.3}
+#env{position:relative;width:min(84vw,340px);aspect-ratio:3/2;margin:96px 0 34px;border:0;background:none;cursor:pointer;perspective:900px;animation:bob 3.5s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes bob{50%{transform:translateY(-9px)}}
+#env>i{position:absolute;inset:0;border-radius:10px}
+.back{background:#c98f94;box-shadow:0 22px 38px #713b4340}
+.paper{inset:8px 16px!important;background:var(--beige);z-index:1;font-style:normal;color:var(--wine);padding-top:14px;font-size:1.1rem;transition:transform 1s .65s cubic-bezier(.3,.8,.3,1)}
+.front{z-index:3;background:linear-gradient(32deg,#e9b4b7 50%,transparent 50.3%) left/50.2% 100% no-repeat,linear-gradient(-32deg,#e9b4b7 50%,transparent 50.3%) right/50.2% 100% no-repeat,linear-gradient(#f2cbcc,#efc3c4);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{z-index:4;height:60%;bottom:auto!important;transform-origin:top;transition:transform .65s,z-index 0s .35s}
+.flap:before{content:"";position:absolute;inset:0;background:linear-gradient(#e3a9ad,#ecbcbe);clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{position:absolute;z-index:5;left:50%;top:58%;width:66px;height:66px;margin:-33px;border-radius:47% 53% 50% 50%;background:radial-gradient(circle at 35% 30%,#96535d,var(--wine) 60%,#552a31);box-shadow:0 4px 9px #4a2b3066;color:var(--blush);font:normal 34px/64px serif;transition:opacity .35s,transform .35s}
+#env.open{animation:none}
+.open .flap{transform:rotateX(180deg);z-index:0!important}
+.open .seal{opacity:0;transform:scale(1.5)}
+.open .paper{transform:translateY(-62%)}
+.tap{letter-spacing:.1em;font-weight:700;color:var(--wine);font-size:.9rem;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.5}}
+main{padding:28px 14px 60px;position:relative}
+.letter{max-width:680px;margin:auto;background:#fbf7ef;border-radius:14px;padding:14px;box-shadow:0 24px 60px #713b4338;animation:unfold 1s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes unfold{from{opacity:0;transform:translateY(90px) scaleY(.75)}}
+.frame{border:3px double var(--rose);border-radius:8px;padding:44px clamp(16px,6vw,56px)}
+h2{color:var(--wine);font-size:clamp(1.35rem,5.6vw,2.1rem);line-height:1.35}
+h3{color:var(--wine);font-size:clamp(1.25rem,5vw,1.55rem);line-height:1.4;margin-bottom:14px}
+.orn{color:var(--rose);letter-spacing:.5em;margin:14px 0 30px}
+.big{font-size:clamp(1.15rem,6.4vw,3rem);color:var(--wine)}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+@media(max-width:420px){main{padding-inline:8px}.letter{padding:8px}.frame{padding-inline:10px}}
+p{margin:16px 0}
+.approved{font-size:clamp(1.2rem,5vw,1.5rem);font-weight:700;color:var(--wine);margin:34px 0}
+.fee{background:#f6dfdc;border-radius:18px;padding:28px 18px;margin:38px 0}
+.fee strong{display:block;font-size:3.4rem;color:var(--wine);line-height:1.3}
+.sign{text-align:right;font-style:italic;font-size:1.2rem;color:var(--wine);margin-top:28px}
+ul{list-style:none;text-align:left;margin:0 auto 38px;max-width:470px}
+li{padding:12px 0 12px 32px;border-bottom:1px solid #b97f8440;position:relative}
+li:before{content:"♥";position:absolute;left:4px;color:var(--rose)}
+.terms{font-size:.85rem;font-style:italic;border-top:1px solid var(--rose);padding-top:20px;margin-top:30px}
+.actions{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center;margin-top:36px;min-height:64px}
+.btn{font:inherit;font-weight:700;line-height:1.2;border:0;border-radius:40px;padding:17px 28px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#yes{background:var(--wine);color:#fff;box-shadow:0 10px 22px #713b4366;position:relative;z-index:3;transition:transform .2s}
+#yes:hover,#yes:focus-visible{transform:scale(1.06)}
+#no{background:#d6d1cc;color:#57524f;touch-action:none}
+#no.run{position:fixed;z-index:2;margin:0;white-space:nowrap;transition:left .35s cubic-bezier(.3,1.4,.5,1),top .35s cubic-bezier(.3,1.4,.5,1);box-shadow:0 6px 16px #0003}
+#tease{min-height:1.7em;font-style:italic;color:var(--wine)}
+#party{position:fixed;inset:0;z-index:10;overflow:auto;background:radial-gradient(circle,#fbe3e2,#d99aa0 70%,#9d5a63);display:flex;padding:24px 16px}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:12;pointer-events:none}
+.card{margin:auto;position:relative;z-index:11;max-width:560px;width:100%;background:#fbf7eff2;border-radius:26px;padding:40px 22px;box-shadow:0 30px 70px #4a2b3055;animation:pop .9s cubic-bezier(.2,1.7,.4,1) backwards}
+@keyframes pop{from{transform:scale(.2) rotate(-6deg);opacity:0}}
+.card h2{font-size:clamp(2.2rem,11vw,3.6rem);line-height:1.15;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{15%{transform:scale(1.05)}30%{transform:scale(1)}}
+.popper{position:fixed;bottom:12px;font-size:clamp(3rem,13vw,5rem);z-index:13;pointer-events:none;animation:shake .9s ease-in-out infinite}
+.popper.r{right:10px;scale:-1 1}.popper.l{left:10px}
+@keyframes shake{50%{transform:rotate(-18deg) scale(1.15)}}
+#again{background:var(--wine);color:#fff;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="bg" id="bg" aria-hidden="true"></div>
+
+<section id="opening">
+  <h1>A Little Something, Just for You</h1>
+  <p class="dear">Dear Bhuja,</p>
+  <p>You have an important letter waiting for you. ♡</p>
+  <button id="env" aria-label="Open the envelope">
+    <i class="back"></i><i class="paper">For Bhuja ♡</i><i class="front"></i><i class="flap"></i><span class="seal">♥</span>
+  </button>
+  <p class="tap">TAP THE ENVELOPE TO OPEN.</p>
+</section>
+
+<main id="stage" hidden>
+  <article class="letter"><div class="frame">
+    <h2>THE DEPARTMENT OF SAPEKSHYA</h2>
+    <div class="orn">♡ ♡ ♡</div>
+    <p class="big"><b>CONGRATULATIONS!</b></p>
+    <p>You've been selected! 🎉</p>
+    <p>After careful consideration, countless conversations, occasional disagreements, and a thorough review of your application...</p>
+    <p class="approved">YOUR APPLICATION TO RENEW THIS RELATIONSHIP HAS BEEN APPROVED!</p>
+    <p>You are officially invited to continue this very important partnership for another term.</p>
+    <div class="fee">
+      <h3>OFFICIAL RENEWAL FEE</h3>
+      <strong>Re. 1/-</strong>
+      <p>Payable with Dyson ko vai Tyson and LOTS AND LOTS OF LOVE. ❤️</p>
+      <p>No additional charges. Unlimited affection included. Payment accepted in hugs, kisses and cuddles.</p>
+    </div>
+    <h3>Your renewed membership includes:</h3>
+    <ul>
+      <li>Unlimited hugs and kisses.</li>
+      <li>Premium access to silly conversations.</li>
+      <li>Priority cuddles and quality time.</li>
+      <li>Occasional arguments (included at no extra cost).</li>
+      <li>Unlimited love, laughter and memories.</li>
+      <li>Unlimited emotional support.</li>
+      <li>Lifetime access to annoying but adorable conversations.</li>
+      <li>Exclusive access to spontaneous surprises and random affection.</li>
+    </ul>
+    <h3>WE LOOK FORWARD TO ANOTHER TERM WITH YOU! ♡</h3>
+    <p class="terms">Terms and conditions: No refunds. No cancellations. Excessive affection may occur. The renewal is valid indefinitely, subject to unlimited love and mutual effort.</p>
+    <p class="sign">Truly yours,<br><b>Dallu</b> ♡</p>
+    <div class="actions" id="actions">
+      <button class="btn" id="yes">ACCEPT THE OFFER ❤️</button>
+      <button class="btn" id="no" tabindex="-1">DECLINE THE OFFER</button>
+    </div>
+    <p id="tease" aria-live="polite"></p>
+  </div></article>
+</main>
+
+<div id="party" hidden role="dialog" aria-label="Offer accepted">
+  <div class="card">
+    <h2>OFFER ACCEPTED! 🎉💗</h2>
+    <h3 style="margin-top:22px">CONGRATULATIONS, BHUJA!</h3>
+    <p>Your relationship renewal application has officially been approved!</p>
+    <p>Here's to another term of love, laughter, endless hugs and beautiful memories. ♡</p>
+    <button class="btn" id="again">Celebrate again 🎊</button>
+  </div>
+  <canvas id="fx"></canvas>
+  <span class="popper l">🎉</span><span class="popper r">🎉</span>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const rand = (a, b) => a + Math.random() * (b - a);
+
+for (let i = 0; i < 16; i++) {
+  const h = document.createElement('span');
+  h.textContent = i % 3 ? '♥' : '♡';
+  h.style.cssText = `left:${rand(0,95)}%;font-size:${rand(14,30)}px;animation-duration:${rand(10,22)}s;animation-delay:-${rand(0,20)}s`;
+  $('bg').appendChild(h);
+}
+
+$('env').addEventListener('click', () => {
+  const env = $('env');
+  if (env.classList.contains('open')) return;
+  env.classList.add('open');
+  setTimeout(() => $('opening').classList.add('gone'), 2000);
+  setTimeout(() => {
+    $('opening').hidden = true;
+    $('stage').hidden = false;
+    window.scrollTo(0, 0);
+  }, 2600);
+});
+
+// The runaway button
+const no = $('no'), yes = $('yes');
+const teases = ['Nice try, Bhuja! 😂', 'That option is currently unavailable.', 'The Department does not accept declines.', 'Too slow! ♡', 'Just press the pretty button.'];
+let flees = 0, lastFlee = 0;
+
+function flee(px, py) {
+  if (Date.now() - lastFlee < 180) return;
+  lastFlee = Date.now();
+  const from = no.getBoundingClientRect();
+  if (!no.classList.contains('run')) {
+    const gap = document.createElement('span');
+    gap.style.cssText = `width:${from.width}px;height:${from.height}px`;
+    no.after(gap);
+    no.style.left = from.left + 'px';
+    no.style.top = from.top + 'px';
+    no.classList.add('run');
+    document.body.appendChild(no);
+    no.offsetWidth; // apply start position before animating
+  }
+  const w = no.offsetWidth, h = no.offsetHeight;
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  const avoid = yes.getBoundingClientRect();
+  let best, bestScore = -1;
+  for (let i = 0; i < 40; i++) {
+    const x = rand(16, Math.max(16, vw - w - 16));
+    const y = rand(60, Math.max(60, vh - h - 60));
+    const hitsYes = x < avoid.right + 12 && x + w > avoid.left - 12 && y < avoid.bottom + 12 && y + h > avoid.top - 12;
+    const dist = Math.hypot(x + w / 2 - px, y + h / 2 - py);
+    const score = hitsYes ? 0 : dist;
+    if (score > bestScore) { bestScore = score; best = [x, y]; }
+    if (!hitsYes && dist > 170) break;
+  }
+  no.style.left = best[0] + 'px';
+  no.style.top = best[1] + 'px';
+  $('tease').textContent = teases[flees++ % teases.length];
+}
+
+document.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || $('stage').hidden) return;
+  const r = no.getBoundingClientRect();
+  const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+  const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+  if (Math.hypot(dx, dy) < 60) flee(e.clientX, e.clientY);
+});
+no.addEventListener('touchstart', e => {
+  e.preventDefault();
+  flee(e.touches[0].clientX, e.touches[0].clientY);
+}, { passive: false });
+['pointerdown', 'mousedown', 'click'].forEach(type => no.addEventListener(type, e => {
+  e.preventDefault();
+  flee(e.clientX, e.clientY);
+}));
+
+// Keep it on screen if the phone rotates or the window shrinks
+addEventListener('resize', () => {
+  if (!no.classList.contains('run')) return;
+  const maxX = document.documentElement.clientWidth - no.offsetWidth - 16;
+  const maxY = innerHeight - no.offsetHeight - 16;
+  no.style.left = Math.max(8, Math.min(parseFloat(no.style.left), maxX)) + 'px';
+  no.style.top = Math.max(8, Math.min(parseFloat(no.style.top), maxY)) + 'px';
+});
+
+// Celebration
+const canvas = $('fx'), ctx = canvas.getContext('2d');
+const colors = ['#713B43', '#ff6f91', '#ffc75f', '#5ec8c0', '#a77bd8', '#ffffff', '#ff9671'];
+let bits = [], running = false;
+
+function add(x, y, vx, vy) {
+  const r = Math.random();
+  bits.push({ x, y, vx, vy, size: rand(7, 14), angle: rand(0, 6), spin: rand(-.2, .2),
+    color: colors[Math.floor(rand(0, colors.length))], kind: r < .18 ? 'heart' : r < .34 ? 'dot' : 'strip' });
+}
+function burst() {
+  const w = innerWidth, h = innerHeight, power = Math.sqrt(h) * .65;
+  for (let i = 0; i < 90; i++) {
+    add(0, h, rand(1, w / 60 + 4), -rand(power * .4, power));
+    add(w, h, -rand(1, w / 60 + 4), -rand(power * .4, power));
+    add(rand(0, w), rand(-h, 0), rand(-1, 1), rand(1, 4));
+  }
+}
+function draw() {
+  const w = innerWidth, h = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) {
+    canvas.width = Math.round(w * d); canvas.height = Math.round(h * d);
+  }
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  if (bits.length < 130) add(rand(0, w), -20, rand(-1, 1), rand(1, 3));
+  bits = bits.filter(p => p.y < h + 30);
+  for (const p of bits) {
+    p.vy = Math.min(p.vy + .22, 3.2); p.vx *= .99;
+    p.x += p.vx + Math.sin(p.angle) * .6; p.y += p.vy; p.angle += p.spin;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.kind === 'heart' ? Math.sin(p.angle) * .4 : p.angle);
+    ctx.fillStyle = p.color;
+    if (p.kind === 'heart') { ctx.font = p.size * 2.4 + 'px serif'; ctx.fillStyle = p.color === '#ffffff' ? '#e0527a' : p.color; ctx.fillText('♥', -p.size / 2, p.size / 2); }
+    else if (p.kind === 'dot') { ctx.beginPath(); ctx.arc(0, 0, p.size / 2.4, 0, 7); ctx.fill(); }
+    else ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2 * Math.abs(Math.cos(p.angle)) + 1);
+    ctx.restore();
+  }
+  if (running) requestAnimationFrame(draw);
+}
+yes.addEventListener('click', () => {
+  if (running) return;
+  running = true;
+  no.hidden = true;
+  $('party').hidden = false;
+  document.body.style.overflow = 'hidden';
+  burst(); draw();
+  setTimeout(() => canvas.style.zIndex = 1, 4500); // then let the confetti fall behind the message
+  setTimeout(burst, 700);
+  setTimeout(burst, 1500);
+});
+$('again').addEventListener('click', burst);
+</script>
+</body>
+</html>
